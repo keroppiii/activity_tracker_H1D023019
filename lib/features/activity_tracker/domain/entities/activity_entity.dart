@@ -21,7 +21,7 @@ class ActivityEntity {
     required this.date,
   });
 
-  // Format duration untuk display
+
   String get formattedDuration {
     final hours = duration.inHours.toString().padLeft(2, '0');
     final minutes = (duration.inMinutes % 60).toString().padLeft(2, '0');
@@ -29,7 +29,7 @@ class ActivityEntity {
     return '$hours:$minutes:$seconds';
   }
 
-  // Format waktu untuk display - PASTIKAN initializeDateFormatting() DIPANGGIL
+
   String get formattedTime {
     try {
       return DateFormat('HH:mm').format(startTime);
@@ -38,17 +38,17 @@ class ActivityEntity {
     }
   }
 
-  // Format tanggal untuk display - PASTIKAN initializeDateFormatting() DIPANGGIL
+
   String get formattedDate {
     try {
       return DateFormat('EEEE, d MMMM yyyy', 'id_ID').format(date);
     } catch (e) {
-      // Fallback jika intl belum diinisialisasi
+      
       return '${date.day}/${date.month}/${date.year}';
     }
   }
 
-  // Format tanggal singkat
+
   String get formattedDateShort {
     try {
       return DateFormat('dd/MM/yyyy', 'id_ID').format(date);
@@ -57,7 +57,7 @@ class ActivityEntity {
     }
   }
 
-  // Convert to Model
+  
   Map<String, dynamic> toModel() {
     return {
       'id': id,
@@ -71,7 +71,7 @@ class ActivityEntity {
     };
   }
 
-  // Factory method from Model
+  
   factory ActivityEntity.fromModel(Map<String, dynamic> map) {
     return ActivityEntity(
       id: map['id'],

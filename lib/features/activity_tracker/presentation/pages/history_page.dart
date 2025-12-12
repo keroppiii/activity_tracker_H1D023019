@@ -14,7 +14,7 @@ class _HistoryPageState extends State<HistoryPage> {
   DateTime? _selectedDate;
   String? _selectedCategory;
 
-  // Palet Warna seirama dengan Homepage
+
   final Color bgBase = const Color(0xFFF5F7FA);
   final Color accentDark = const Color(0xFF2D3748);
   final Color accentIndigo = const Color(0xFF4338CA);
@@ -24,7 +24,7 @@ class _HistoryPageState extends State<HistoryPage> {
     final activityProvider = context.watch<ActivityProvider>();
     final activities = activityProvider.activities;
 
-    // Grouping activities by date
+   
     final Map<String, List<dynamic>> groupedActivities = {};
     for (final activity in activities) {
       final dateKey = DateFormat('yyyy-MM-dd').format(activity.date);
@@ -68,11 +68,11 @@ class _HistoryPageState extends State<HistoryPage> {
       ),
       body: Column(
         children: [
-          // Filter Info (Pop Style)
+        
           if (_selectedDate != null || _selectedCategory != null)
             _buildActiveFilterIndicator(),
 
-          // Activities List
+        
           Expanded(
             child: activityProvider.isLoading
                 ? const Center(child: CircularProgressIndicator())
@@ -152,7 +152,7 @@ class _HistoryPageState extends State<HistoryPage> {
         final date = DateFormat('yyyy-MM-dd').parse(dateKey);
         final dateActivities = groupedActivities[dateKey]!;
 
-        // Filter logic
+        
         List<dynamic> filteredActivities = dateActivities;
         if (_selectedDate != null) {
           if (DateFormat('yyyy-MM-dd').format(date) != DateFormat('yyyy-MM-dd').format(_selectedDate!)) {
@@ -170,7 +170,7 @@ class _HistoryPageState extends State<HistoryPage> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Date Header
+            
             Padding(
               padding: const EdgeInsets.only(left: 8, top: 24, bottom: 12),
               child: Row(
@@ -192,10 +192,10 @@ class _HistoryPageState extends State<HistoryPage> {
               ),
             ),
             
-            // Activities under this date
+           
             ...filteredActivities.map((activity) => _buildActivityItem(activity)).toList(),
             
-            // Daily Summary Badge
+           
             Padding(
               padding: const EdgeInsets.only(left: 8, top: 8, bottom: 12),
               child: Text(
@@ -238,7 +238,7 @@ class _HistoryPageState extends State<HistoryPage> {
     );
   }
 
-  // --- Dialog & Helper Functions ---
+
 
   void _showActivityDetails(BuildContext context, dynamic activity) {
     showDialog(
@@ -303,7 +303,7 @@ class _HistoryPageState extends State<HistoryPage> {
     final activityProvider = context.read<ActivityProvider>();
     final categories = ['Olahraga', 'Membaca', 'Belajar', 'Bekerja', 'Hiburan', 'Lainnya'];
 
-    await showModalBottomSheet( // Ganti ke ModalBottomSheet agar lebih modern
+    await showModalBottomSheet( 
       context: context,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
       builder: (context) => Container(

@@ -6,7 +6,7 @@ import '../providers/activity_provider.dart';
 class StatisticsPage extends StatelessWidget {
   const StatisticsPage({Key? key}) : super(key: key);
 
-  // Palet Warna
+
   final Color bgBase = const Color(0xFFF5F7FA);
   final Color accentDark = const Color(0xFF2D3748);
 
@@ -15,7 +15,7 @@ class StatisticsPage extends StatelessWidget {
     final activityProvider = context.watch<ActivityProvider>();
     final activities = activityProvider.activities;
     
-    // Loading State
+   
     if (activityProvider.isLoading) {
       return Scaffold(
         backgroundColor: bgBase,
@@ -201,7 +201,7 @@ class StatisticsPage extends StatelessWidget {
   }
 
   Widget _buildCategorySection(List<dynamic> activities) {
-    // Calculate category statistics
+   
     final categoryStats = <String, Map<String, dynamic>>{};
     
     for (final activity in activities) {
@@ -274,7 +274,7 @@ class StatisticsPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 
-                // Custom Rounded Progress Bar
+                
                 ClipRRect(
                   borderRadius: BorderRadius.circular(10),
                   child: LinearProgressIndicator(

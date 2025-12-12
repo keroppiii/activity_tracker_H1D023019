@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  // Primary Colors
+  
   static const Color _primaryColor = Color(0xFF6366F1);
   static const Color _secondaryColor = Color(0xFF10B981);
   static const Color _accentColor = Color(0xFFF59E0B);
 
-  // Light Theme
+  
   static ThemeData lightTheme() {
     return ThemeData(
       useMaterial3: true,
@@ -14,7 +14,7 @@ class AppTheme {
       primaryColor: _primaryColor,
       scaffoldBackgroundColor: const Color(0xFFF9FAFB),
       
-      // AppBar Theme
+     
       appBarTheme: AppBarTheme(
         backgroundColor: _primaryColor,
         foregroundColor: Colors.white,
@@ -27,7 +27,7 @@ class AppTheme {
         ),
       ),
 
-      // Button Theme
+      
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: _primaryColor,
@@ -51,7 +51,7 @@ class AppTheme {
         ),
       ),
 
-      // Text Button Theme
+      
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: _primaryColor,
@@ -59,7 +59,7 @@ class AppTheme {
         ),
       ),
 
-      // Input Decoration Theme
+      
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
@@ -88,7 +88,7 @@ class AppTheme {
         hintStyle: const TextStyle(color: Color(0xFF9CA3AF)),
       ),
 
-      // Card Theme
+     
       cardTheme: CardThemeData(
         color: Colors.white,
         elevation: 0,
@@ -98,7 +98,7 @@ class AppTheme {
         ),
       ),
 
-      // Text Theme
+
       textTheme: const TextTheme(
         displayLarge: TextStyle(
           fontSize: 32,
@@ -162,7 +162,7 @@ class AppTheme {
         ),
       ),
 
-      // Color Scheme
+
       colorScheme: ColorScheme.light(
         primary: _primaryColor,
         secondary: _secondaryColor,
@@ -172,7 +172,7 @@ class AppTheme {
         outline: const Color(0xFFD1D5DB),
       ),
 
-      // FloatingActionButton Theme
+     
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: _primaryColor,
         foregroundColor: Colors.white,
@@ -183,7 +183,7 @@ class AppTheme {
     );
   }
 
-  // Dark Theme (Optional)
+  
   static ThemeData darkTheme() {
     return ThemeData(
       useMaterial3: true,

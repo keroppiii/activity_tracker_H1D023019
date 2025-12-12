@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:intl/date_symbol_data_local.dart'; // TAMBAHKAN INI
+import 'package:intl/date_symbol_data_local.dart'; 
 import 'core/theme/app_theme.dart';
 import 'features/activity_tracker/data/models/activity_model.dart';
 import 'features/activity_tracker/presentation/pages/home_page.dart';
@@ -9,17 +9,16 @@ import 'features/activity_tracker/presentation/providers/activity_provider.dart'
 import 'features/activity_tracker/presentation/providers/timer_provider.dart';
 
 void main() async {
-  // Pastikan Flutter diinisialisasi
+  
   WidgetsFlutterBinding.ensureInitialized();
   
   try {
-    // Inisialisasi Hive dengan Flutter
+
     await Hive.initFlutter();
+  
+    await initializeDateFormatting('id_ID', null); 
     
-    // Inisialisasi date formatting untuk locale Indonesia
-    await initializeDateFormatting('id_ID', null); // TAMBAHKAN INI
-    
-    // Register Hive adapter untuk ActivityModel
+
     if (!Hive.isAdapterRegistered(0)) {
       Hive.registerAdapter(ActivityModelAdapter());
       print('[main] Registered ActivityModelAdapter');

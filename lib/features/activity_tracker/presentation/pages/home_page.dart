@@ -12,7 +12,7 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Palet Warna "Pop & Playful"
+   
     final bgBase = const Color(0xFFF5F7FA);
     final cardYellow = const Color(0xFFFFF4CC);
     final cardGreen = const Color(0xFFD6F5E1);
@@ -30,12 +30,12 @@ class HomePage extends StatelessWidget {
             children: [
               const SizedBox(height: 12),
               
-              // HEADER DIPERBAIKI: Ada tombol History & Statistik
+            
               _buildCustomHeader(context, accentDark),
               
               const SizedBox(height: 32),
               
-              // Timer Section
+
               _buildPopTimerSection(context, cardYellow, accentDark),
               
               const SizedBox(height: 24),
@@ -45,7 +45,7 @@ class HomePage extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               
-              // Summary Cards
+             
               Row(
                 children: [
                   _buildPopSummaryCard(
@@ -70,7 +70,7 @@ class HomePage extends StatelessWidget {
               
               const SizedBox(height: 32),
               
-              // Header Hari Ini
+            
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -78,7 +78,7 @@ class HomePage extends StatelessWidget {
                     'Aktivitas Hari Ini',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: -0.5),
                   ),
-                  // Tombol teks ini tetap ada sebagai alternatif
+                  
                   InkWell(
                     onTap: () {
                       Navigator.push(
@@ -99,7 +99,7 @@ class HomePage extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               
-              // List Aktivitas
+             
               _buildActivityList(context),
               
               const SizedBox(height: 80),
@@ -131,7 +131,7 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  // --- Header Custom (UPDATED) ---
+ 
   Widget _buildCustomHeader(BuildContext context, Color accentColor) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -155,7 +155,7 @@ class HomePage extends StatelessWidget {
             ),
           ],
         ),
-        // Row untuk menampung kedua tombol (History & Statistik)
+        
         Row(
           children: [
             _buildHeaderIconButton(
@@ -187,7 +187,7 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  // Helper baru untuk tombol header agar kodenya rapi
+
   Widget _buildHeaderIconButton(BuildContext context, {required IconData icon, required VoidCallback onTap, required String tooltip}) {
     return Container(
       decoration: BoxDecoration(

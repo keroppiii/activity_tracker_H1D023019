@@ -26,12 +26,12 @@ class ActivityProvider with ChangeNotifier {
     }
   }
 
-  // Getters
+  
   List<ActivityEntity> get activities => _activities;
   bool get isLoading => _isLoading;
   String? get error => _error;
 
-  // Filter activities by date
+ 
   List<ActivityEntity> getActivitiesByDate(DateTime date) {
     return _activities.where((activity) {
       return activity.date.year == date.year &&
@@ -40,13 +40,13 @@ class ActivityProvider with ChangeNotifier {
     }).toList();
   }
 
-  // Get today's activities
+  
   List<ActivityEntity> getTodayActivities() {
     final today = DateTime.now();
     return getActivitiesByDate(today);
   }
 
-  // Load all activities
+
   Future<void> loadActivities() async {
     _isLoading = true;
     _error = null;
@@ -54,7 +54,7 @@ class ActivityProvider with ChangeNotifier {
 
     try {
       _activities = await _repository.getAllActivities();
-      // Debug: print activity ids loaded
+     
       try {
         print('[ActivityProvider] loadActivities: loaded ${_activities.length} activities.');
         for (final a in _activities) {
@@ -63,7 +63,7 @@ class ActivityProvider with ChangeNotifier {
       } catch (e) {
         print('[ActivityProvider] Error printing activities: $e');
       }
-      // Sort by date descending (newest first)
+   
       _activities.sort((a, b) => b.date.compareTo(a.date));
     } catch (e) {
       _error = 'Gagal memuat aktivitas: $e';
@@ -76,12 +76,12 @@ class ActivityProvider with ChangeNotifier {
     }
   }
 
-  // Add new activity
+
   Future<bool> addActivity(ActivityEntity activity) async {
     try {
       await _repository.addActivity(activity);
       print('[ActivityProvider] addActivity: saved ${activity.id}');
-      await loadActivities(); // Reload data
+      await loadActivities(); 
       print('[ActivityProvider] addActivity: loaded ${_activities.length} activities');
       return true;
     } catch (e) {
@@ -92,7 +92,7 @@ class ActivityProvider with ChangeNotifier {
     }
   }
 
-  // Update activity
+  
   Future<bool> updateActivity(ActivityEntity activity) async {
     try {
       await _repository.updateActivity(activity);
@@ -105,7 +105,7 @@ class ActivityProvider with ChangeNotifier {
     }
   }
 
-  // Delete activity
+
   Future<bool> deleteActivity(String id) async {
     try {
       await _repository.deleteActivity(id);
@@ -118,7 +118,7 @@ class ActivityProvider with ChangeNotifier {
     }
   }
 
-  // Get statistics
+
   Future<Map<String, dynamic>> getDailyStats(DateTime date) async {
     try {
       return await _repository.getDailyStats(date);
@@ -156,7 +156,7 @@ class ActivityProvider with ChangeNotifier {
     }
   }
 
-  // Clear all activities
+ 
   Future<void> clearAllActivities() async {
     try {
       await _repository.clearAllActivities();
@@ -167,15 +167,15 @@ class ActivityProvider with ChangeNotifier {
     }
   }
 
-  // Get categories with colors
+ 
   Map<String, int> getCategoryColors() {
     return {
-      'Olahraga': 0xFF4CAF50,      // Green
-      'Membaca': 0xFF2196F3,       // Blue
-      'Belajar': 0xFF9C27B0,       // Purple
-      'Bekerja': 0xFFFF9800,       // Orange
-      'Hiburan': 0xFFE91E63,       // Pink
-      'Lainnya': 0xFF795548,       // Brown
+      'Olahraga': 0xFF4CAF50,      
+      'Membaca': 0xFF2196F3,       
+      'Belajar': 0xFF9C27B0,       
+      'Bekerja': 0xFFFF9800,       
+      'Hiburan': 0xFFE91E63,       
+      'Lainnya': 0xFF795548,       
     };
   }
 }

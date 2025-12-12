@@ -36,7 +36,7 @@ class _AddActivityPageState extends State<AddActivityPage> {
     'Lainnya'
   ];
 
-  // Palet Warna Pop
+  
   final bgBase = const Color(0xFFF5F7FA);
   final inputFill = Colors.white;
   final accentBlack = const Color(0xFF2D3748);
@@ -106,7 +106,7 @@ class _AddActivityPageState extends State<AddActivityPage> {
               _buildSectionLabel('Mau ngapain hari ini?'),
               const SizedBox(height: 12),
               
-              // Title Input Card
+             
               Container(
                 decoration: _boxDecoration(),
                 child: TextFormField(
@@ -129,7 +129,7 @@ class _AddActivityPageState extends State<AddActivityPage> {
               _buildSectionLabel('Kategori'),
               const SizedBox(height: 12),
 
-              // Category Dropdown Card
+           
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: _boxDecoration(),
@@ -171,11 +171,11 @@ class _AddActivityPageState extends State<AddActivityPage> {
               _buildSectionLabel('Berapa lama?'),
               const SizedBox(height: 12),
 
-              // Duration Section (Playful Style)
+             
               Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE0E7FF), // Periwinkle Blue background
+                  color: const Color(0xFFE0E7FF), 
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: Column(
@@ -205,8 +205,8 @@ class _AddActivityPageState extends State<AddActivityPage> {
                         Container(width: 1, height: 40, color: Colors.white.withOpacity(0.5)),
                         _buildDurationControl('Menit', _duration.inMinutes % 60, (val) {
                           setState(() {
-                            // Logic tambah kurang menit handling overflow manual sederhana
-                             int totalMinutes = _duration.inMinutes + (val * 5); // step 5 menit
+                         
+                             int totalMinutes = _duration.inMinutes + (val * 5); 
                              if (totalMinutes < 0) totalMinutes = 0;
                              
                              _duration = Duration(
@@ -225,7 +225,7 @@ class _AddActivityPageState extends State<AddActivityPage> {
               _buildSectionLabel('Catatan Tambahan'),
               const SizedBox(height: 12),
 
-              // Notes Input
+             
               Container(
                 decoration: _boxDecoration(),
                 child: TextFormField(
@@ -245,7 +245,7 @@ class _AddActivityPageState extends State<AddActivityPage> {
 
               const SizedBox(height: 40),
 
-              // Save Button (Big Black Button)
+              
               SizedBox(
                 width: double.infinity,
                 height: 60,
@@ -281,7 +281,7 @@ class _AddActivityPageState extends State<AddActivityPage> {
     );
   }
 
-  // Helper widget untuk label section
+ 
   Widget _buildSectionLabel(String text) {
     return Text(
       text,
@@ -293,7 +293,7 @@ class _AddActivityPageState extends State<AddActivityPage> {
     );
   }
 
-  // Helper Decoration untuk card putih
+
   BoxDecoration _boxDecoration() {
     return BoxDecoration(
       color: Colors.white,
@@ -309,7 +309,7 @@ class _AddActivityPageState extends State<AddActivityPage> {
     );
   }
 
-  // Widget kontrol durasi (+/-)
+
   Widget _buildDurationControl(String label, int value, Function(int) onChange, {bool isMinute = false}) {
     return Column(
       children: [
@@ -386,7 +386,7 @@ class _AddActivityPageState extends State<AddActivityPage> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: const Text('Yey! Aktivitas berhasil disimpan 🎉'),
-              backgroundColor: Colors.black, // Match theme
+              backgroundColor: Colors.black, 
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),

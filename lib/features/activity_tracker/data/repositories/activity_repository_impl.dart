@@ -101,20 +101,20 @@ class ActivityRepositoryImpl implements ActivityRepository {
       };
     }
 
-    // Total duration
+   
     final totalDuration = activities.fold<Duration>(
       Duration.zero,
       (total, activity) => total + activity.duration,
     );
 
-    // Group by category
+   
     final byCategory = <String, Duration>{};
     for (final activity in activities) {
       byCategory[activity.category] =
           (byCategory[activity.category] ?? Duration.zero) + activity.duration;
     }
 
-    // Find most active hour
+    
     final hourCount = <int, int>{};
     for (final activity in activities) {
       final hour = activity.startTime.hour;

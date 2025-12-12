@@ -39,7 +39,7 @@ class ActivityModel {
     required this.date,
   });
 
-  // Factory method untuk membuat dari Map (optional)
+
   factory ActivityModel.fromMap(Map<String, dynamic> map) {
     return ActivityModel(
       id: map['id'] ?? DateTime.now().millisecondsSinceEpoch.toString(),
@@ -53,7 +53,7 @@ class ActivityModel {
     );
   }
 
-  // Convert to Map (optional)
+  
   Map<String, dynamic> toMap() {
     return {
       'id': id,

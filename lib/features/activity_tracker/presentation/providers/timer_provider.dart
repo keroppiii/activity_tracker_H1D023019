@@ -8,13 +8,13 @@ class TimerProvider with ChangeNotifier {
   DateTime? _startTime;
   String? _currentActivityId;
 
-  // Getters
+  
   Duration get elapsedTime => _elapsedTime;
   bool get isRunning => _isRunning;
   DateTime? get startTime => _startTime;
   String? get currentActivityId => _currentActivityId;
 
-  // Format durasi untuk display
+  
   String get formattedTime {
     final hours = _elapsedTime.inHours.toString().padLeft(2, '0');
     final minutes = (_elapsedTime.inMinutes % 60).toString().padLeft(2, '0');
@@ -22,7 +22,7 @@ class TimerProvider with ChangeNotifier {
     return '$hours:$minutes:$seconds';
   }
 
-  // Start timer dengan activity ID
+
   void startTimer({String? activityId}) {
     if (!_isRunning) {
       _currentActivityId = activityId;
@@ -38,7 +38,7 @@ class TimerProvider with ChangeNotifier {
     }
   }
 
-  // Pause timer
+ 
   void pauseTimer() {
     if (_isRunning) {
       _timer?.cancel();
@@ -47,7 +47,7 @@ class TimerProvider with ChangeNotifier {
     }
   }
 
-  // Resume timer
+  
   void resumeTimer() {
     if (!_isRunning && _startTime != null) {
       _isRunning = true;
@@ -59,7 +59,7 @@ class TimerProvider with ChangeNotifier {
     }
   }
 
-  // Reset timer
+ 
   void resetTimer() {
     _timer?.cancel();
     _elapsedTime = Duration.zero;
@@ -69,7 +69,7 @@ class TimerProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  // Update activity ID
+  
   void updateActivityId(String? activityId) {
     _currentActivityId = activityId;
     notifyListeners();
